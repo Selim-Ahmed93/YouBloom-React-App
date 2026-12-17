@@ -1,16 +1,23 @@
-# React + Vite
+# youbloom React Demo App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive React web application built for the **youbloom** React Developer Intern assessment, featuring phone-number authentication, a searchable directory powered by JSONPlaceholder, a detailed user profile view, and unit tests with Vitest and React Testing Library.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Phone Number Authentication (`/login`):** Validates international phone numbers starting with a country code (e.g., `+254712345678`), persists session state in `localStorage`, and protects main routes via `ProtectedRoute`.
+- **Members Directory (`/`):** Fetches users from `https://jsonplaceholder.typicode.com/users` with loading skeletons, error handling with retry, live search/filtering across name, username, email, company, and city, and responsive cards.
+- **User Details (`/users/:id`):** Displays full profile details including **Email**, **Phone**, **Company** (name, tagline, focus area), and **Address** (street, suite, city, zipcode, and geo coordinates), with navigation back to the main list.
+- **Unit Testing:** Component and validation tests written with **Vitest** and **React Testing Library**.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **React** + **Vite**
+- **Tailwind CSS**
+- **React Router**
+- **Vitest**, **jsdom**, & **React Testing Library**
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. **Install dependencies**
+   ```bash
+   npm install
