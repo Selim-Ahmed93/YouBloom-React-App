@@ -27,6 +27,7 @@ export default function UserDetailPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [imgError, setImgError] = useState(false);
+  const [copiedField, setCopiedField] = useState('');
 
   const loadUser = useCallback(
     async (signal) => {
@@ -54,12 +55,29 @@ export default function UserDetailPage() {
     return () => controller.abort();
   }, [loadUser]);
 
+  const handleCopy = async (value, field) => {
+    if (!value) return;
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedField(field);
+      setTimeout(() => setCopiedField(''), 1800);
+    } catch {
+      setCopiedField('');
+    }
+  };
+
   const initials = getInitials(user?.name);
   const avatarUrl = getAvatarUrl(user?.id ?? id);
 
   const formattedAddress = user?.address
     ? `${user.address.suite ? `${user.address.suite}, ` : ''}${user.address.street}, ${user.address.city} - ${user.address.zipcode}`
     : 'N/A';
+
+  const mapsUrl = user?.address?.geo
+    ? `https://www.google.com/maps?q=${encodeURIComponent(
+        `${user.address.geo.lat},${user.address.geo.lng}`
+      )}`
+    : null;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
@@ -160,25 +178,43 @@ export default function UserDetailPage() {
                   Contact Information
                 </h2>
 
-                <div className="space-y-3.5 text-sm">
-                  <div>
-                    <span className="block text-xs text-slate-500">Email</span>
-                    <a
-                      href={`mailto:${user.email}`}
-                      className="font-medium text-rose-700 hover:underline break-all"
+                <div className="space-y-4 text-sm">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <span className="block text-xs text-slate-500">Email</span>
+                      <a
+                        href={`mailto:${user.email}`}
+                        className="font-medium text-rose-700 hover:underline break-all"
+                      >
+                        {user.email}
+                      </a>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(user.email, 'email')}
+                      className="px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 shrink-0"
                     >
-                      {user.email}
-                    </a>
+                      {copiedField === 'email' ? 'Copied' : 'Copy'}
+                    </button>
                   </div>
 
-                  <div>
-                    <span className="block text-xs text-slate-500">Phone</span>
-                    <a
-                      href={`tel:${user.phone}`}
-                      className="font-medium text-slate-900 hover:text-rose-700"
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <span className="block text-xs text-slate-500">Phone</span>
+                      <a
+                        href={`tel:${user.phone}`}
+                        className="font-medium text-slate-900 hover:text-rose-700"
+                      >
+                        {user.phone}
+                      </a>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(user.phone, 'phone')}
+                      className="px-2.5 py-1 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 shrink-0"
                     >
-                      {user.phone}
-                    </a>
+                      {copiedField === 'phone' ? 'Copied' : 'Copy'}
+                    </button>
                   </div>
                 </div>
               </section>
@@ -223,11 +259,23 @@ export default function UserDetailPage() {
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-sm">
                   <p className="font-medium text-slate-900">{formattedAddress}</p>
-                  {user.address?.geo && (
-                    <span className="text-xs font-mono px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600 self-start sm:self-auto">
-                      Lat: {user.address.geo.lat}, Lng: {user.address.geo.lng}
-                    </span>
-                  )}
+                  <div className="flex flex-wrap items-center gap-2">
+                    {user.address?.geo && (
+                      <span className="text-xs font-mono px-3 py-1.5 rounded-full bg-white border border-slate-200 text-slate-600">
+                        Lat: {user.address.geo.lat}, Lng: {user.address.geo.lng}
+                      </span>
+                    )}
+                    {mapsUrl && (
+                      <a
+                        href={mapsUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs font-medium px-3 py-1.5 rounded-full bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition"
+                      >
+                        Open in Google Maps ↗
+                      </a>
+                    )}
+                  </div>
                 </div>
               </section>
             </div>
