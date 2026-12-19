@@ -1,7 +1,7 @@
 import { useEffect, useState, useMemo, useCallback } from 'react';
 import Navbar from '../components/Navbar';
 import UserCard from '../components/UserCard';
-import { UsersGridSkeleton, ErrorAlert } from '../components/Loader';
+import { UsersSkeletonGrid, ErrorAlert } from '../components/Loader';
 import { fetchUsers } from '../services/usersService';
 import { useBookmarks } from '../context/BookmarksContext';
 
@@ -139,7 +139,7 @@ export default function UsersListPage() {
           </div>
         </div>
 
-        {loading && <UsersGridSkeleton />}
+        {loading && <UsersSkeletonGrid />}
 
         {!loading && error && (
           <ErrorAlert message={error} onRetry={() => loadUsers()} />
